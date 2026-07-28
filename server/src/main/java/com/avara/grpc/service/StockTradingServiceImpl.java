@@ -20,7 +20,7 @@ public class StockTradingServiceImpl extends StockTradingServiceImplBase {
     var symbol = request.getSymbol();
     var stock = stockRepository.findBySymbol(symbol);
     if(stock == null){
-      stock = new StockEntity(1L, "CHF", 1.11, java.time.LocalDateTime.now());
+      stock = new StockEntity(1L, "CHF", 10.11, java.time.LocalDateTime.now());
     }
       var stockResponse = StockResponse.newBuilder()
               .setSymbol(stock.getSymbol())
